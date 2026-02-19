@@ -1,4 +1,71 @@
-<html>
-<h1>Hi<h1>
-  
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaming Soundboard</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #0f172a;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            max-width: 500px;
+        }
+
+        .sound-btn {
+            background: #334155;
+            border: none;
+            color: white;
+            padding: 30px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s, transform 0.1s;
+            box-shadow: 0 4px 0 #1e293b;
+        }
+
+        .sound-btn:hover {
+            background: #475569;
+        }
+
+        .sound-btn:active {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+
+        /* Colors for different sounds */
+        .effect { border-bottom: 4px solid #f43f5e; }
+        .ui { border-bottom: 4px solid #3b82f6; }
+        .win { border-bottom: 4px solid #10b981; }
+    </style>
+</head>
+<body>
+
+    <h1>🔊 Game Soundboard</h1>
+
+    <div class="board">
+        <button class="sound-btn effect" onclick="playSound('jump-url')">JUMP</button>
+        <button class="sound-btn effect" onclick="playSound('explosion-url')">BOOM</button>
+        <button class="sound-btn ui" onclick="playSound('click-url')">CLICK</button>
+        <button class="sound-btn win" onclick="playSound('victory-url')">VICTORY</button>
+    </div>
+
+    <script>
+        function playSound(url) {
+            const audio = new Audio(url);
+            audio.play();
+        }
+    </script>
+
+</body>
 </html>
